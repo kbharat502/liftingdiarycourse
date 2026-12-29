@@ -8,8 +8,8 @@ export default function Home() {
       <nav className="flex w-full max-w-3xl items-center justify-end gap-4 px-16 pt-8">
         <Suspense>
           <Show when="signed-out">
-            <SignInButton mode="modal" />
-            <SignUpButton mode="modal" />
+            <SignInButton mode="modal" fallbackRedirectUrl="/dashboard" />
+            <SignUpButton mode="modal" fallbackRedirectUrl="/dashboard" />
           </Show>
           <Show when="signed-in">
             <UserButton />

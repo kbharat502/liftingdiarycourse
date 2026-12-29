@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Docs-first requirement
+
+Before generating or modifying any code, ALWAYS check the `/docs` directory first for a file relevant to the area being touched (e.g. UI/styling work → `docs/ui.md`). Read the relevant doc and follow its guidance before writing code. If no relevant doc exists, proceed as usual.
+
 ## Project state
 
 This is a fresh Next.js project (App Router), currently just the `create-next-app` scaffold with no custom features built yet. Expect to establish most architecture and conventions as the project grows.
