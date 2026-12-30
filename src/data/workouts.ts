@@ -3,6 +3,27 @@ import { auth } from "@clerk/nextjs/server";
 import { db } from "@/db";
 import { workouts } from "@/db/schema";
 
+export async function createWorkout({
+  name,
+  startedAt,
+}: {
+  name?: string;
+  startedAt: Date;
+}) {
+  const { userId } = await auth();
+
+  if (!userId) {
+    throw new Error("Not authenticated");
+  }
+
+  const [workout] = await db
+    .insert(workouts)
+    .values({ userId, name, startedAt })
+    .returning();
+
+  return workout;
+}
+
 export async function getWorkoutsForDate(date: Date) {
   const { userId } = await auth();
 

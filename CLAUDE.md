@@ -10,6 +10,8 @@ Current docs under `/docs`:
 
 - `docs/ui.md` — UI coding standards (shadcn/ui usage, date formatting).
 - `docs/data-fetching.md` — data-fetching standards (Server Components only, Drizzle helpers in `/data`, per-user data scoping).
+- `docs/data-mutations.md` — data-mutation standards (Drizzle helpers in `/data`, Server Actions in colocated `actions.ts`, typed params, Zod validation).
+- `docs/auth.md` — auth standards (Clerk-only authentication, `auth()` on the server, auth-conditional UI, protecting Server Actions).
 
 Whenever a new file is added to `/docs`, add it to the list above in the same commit/change.
 

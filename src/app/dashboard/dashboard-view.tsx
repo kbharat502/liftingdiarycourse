@@ -66,7 +66,7 @@ export function DashboardView({
           </PopoverContent>
         </Popover>
 
-        <Button render={<Link href="/workouts/new" />} nativeButton={false}>
+        <Button render={<Link href="/dashboard/workout/new" />} nativeButton={false}>
           <Plus />
           Log workout
         </Button>
