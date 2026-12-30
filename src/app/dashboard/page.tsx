@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { format } from "date-fns";
 
 import { getWorkoutsForDate } from "@/data/workouts";
-import { DashboardView, type WorkoutExerciseEntry } from "./dashboard-view";
+import { DashboardView, type WorkoutCardEntry } from "./dashboard-view";
 import { DefaultDateRedirect } from "./default-date-redirect";
 
 export default function DashboardPage({
@@ -58,18 +58,20 @@ async function DashboardData({
 
   const workouts = await getWorkoutsForDate(date);
 
-  const entries: WorkoutExerciseEntry[] = workouts.flatMap((workout) =>
-    workout.workoutExercises.map((workoutExercise) => ({
+  const entries: WorkoutCardEntry[] = workouts.map((workout) => ({
+    id: workout.id,
+    name: workout.name,
+    time: format(workout.startedAt, "h:mm a"),
+    exercises: workout.workoutExercises.map((workoutExercise) => ({
       id: workoutExercise.id,
       exerciseName: workoutExercise.exercise.name,
-      time: format(workout.startedAt, "h:mm a"),
       sets: workoutExercise.sets.map((set) => ({
         id: set.id,
         reps: set.reps,
         weightKg: Number(set.weight),
       })),
     })),
-  );
+  }));
 
   return <DashboardView date={date.toISOString()} workouts={entries} />;
 }

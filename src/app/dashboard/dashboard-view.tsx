@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { format } from "date-fns";
-import { CalendarIcon, Clock, Plus } from "lucide-react";
+import { CalendarIcon, Clock, Pencil, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
@@ -23,14 +23,18 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 
-export type WorkoutExerciseEntry = {
+export type WorkoutCardEntry = {
   id: number;
-  exerciseName: string;
+  name: string | null;
   time: string;
-  sets: {
+  exercises: {
     id: number;
-    reps: number;
-    weightKg: number;
+    exerciseName: string;
+    sets: {
+      id: number;
+      reps: number;
+      weightKg: number;
+    }[];
   }[];
 };
 
@@ -39,7 +43,7 @@ export function DashboardView({
   workouts,
 }: {
   date: string;
-  workouts: WorkoutExerciseEntry[];
+  workouts: WorkoutCardEntry[];
 }) {
   const router = useRouter();
   const [open, setOpen] = React.useState(false);
@@ -76,7 +80,7 @@ export function DashboardView({
         <CardHeader>
           <CardTitle>Workouts for {format(selectedDate, "do MMM yyyy")}</CardTitle>
           <CardDescription>
-            {workouts.length} exercise{workouts.length === 1 ? "" : "s"} logged
+            {workouts.length} workout{workouts.length === 1 ? "" : "s"} logged
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
@@ -88,19 +92,43 @@ export function DashboardView({
           {workouts.map((workout, index) => (
             <React.Fragment key={workout.id}>
               {index > 0 && <Separator />}
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-col gap-0.5">
-                  <span className="font-medium">{workout.exerciseName}</span>
-                  <span className="flex items-center gap-1 text-xs text-muted-foreground">
-                    <Clock className="size-3" />
-                    {workout.time}
-                  </span>
+              <div className="flex flex-col gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-medium">{workout.name ?? "Workout"}</span>
+                    <span className="flex items-center gap-1 text-xs text-muted-foreground">
+                      <Clock className="size-3" />
+                      {workout.time}
+                    </span>
+                  </div>
+                  <Button
+                    render={<Link href={`/dashboard/workout/${workout.id}`} />}
+                    nativeButton={false}
+                    variant="ghost"
+                    size="icon-sm"
+                  >
+                    <Pencil />
+                  </Button>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {workout.sets.map((set) => (
-                    <Badge key={set.id} variant="outline">
-                      {set.reps} x {set.weightKg}kg
-                    </Badge>
+                <div className="flex flex-col gap-2">
+                  {workout.exercises.length === 0 && (
+                    <p className="text-sm text-muted-foreground">
+                      No exercises logged yet.
+                    </p>
+                  )}
+                  {workout.exercises.map((exercise) => (
+                    <div key={exercise.id} className="flex flex-col gap-1">
+                      <span className="text-sm font-medium">
+                        {exercise.exerciseName}
+                      </span>
+                      <div className="flex flex-wrap gap-2">
+                        {exercise.sets.map((set) => (
+                          <Badge key={set.id} variant="outline">
+                            {set.reps} x {set.weightKg}kg
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>

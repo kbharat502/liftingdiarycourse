@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "agent",
+            "if": "Edit(docs/*.md)",
+            "prompt": "A file under /docs may have just been created, renamed, or removed: $ARGUMENTS. Act as the document-updater subagent: read CLAUDE.md's \"## Docs-first requirement\" section, list every *.md file actually in /docs, and reconcile that section's bullet list with reality — append one bullet per file missing from the list (in the existing `docs/<file>.md` — <description> format, with a description read from that file, never guessed), and remove any bullet whose file no longer exists. Never reorder or reword bullets whose file is unchanged. If the list already matches /docs, make no edit.",
+            "model": "haiku",
+            "statusMessage": "Syncing CLAUDE.md docs list…"
+          }
+        ]
+      }
+    ]
+  }
+}
