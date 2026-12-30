@@ -1,8 +1,11 @@
+import { Suspense } from "react";
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { AccountButton } from "@/components/account-button";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -29,6 +32,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ClerkProvider>
+          <header className="flex items-center justify-end border-b px-6 py-3">
+            <Suspense fallback={<Skeleton className="size-7 rounded-full" />}>
+              <AccountButton />
+            </Suspense>
+          </header>
           {children}
         </ClerkProvider>
       </body>
